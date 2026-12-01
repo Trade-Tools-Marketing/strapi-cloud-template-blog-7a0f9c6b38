@@ -46,6 +46,16 @@ Not CMS pages:
 - **Card icon "tick"** (for "Service Partner Plan" in Related services).
 - **Message** (`blocks.message`): centred status message with a tick, buttons and "While you wait" link cards. Used for Thank you.
 
+## Moving content to Strapi Cloud (strapi transfer)
+
+1. **Stop `strapi develop` before any git checkout, pull or branch switch.** On startup Strapi makes the database match the schema files and deletes tables/columns that aren't in them, so an older branch on disk wipes those sections. (This emptied every page's sections once; re-seeding restored them.)
+2. Seed / edit locally, then check the data is really there before moving it: open a page in the local admin and scroll past SEO, or count sections in the export.
+3. Back up: `npx strapi export --no-encrypt -f C:/Projects/strapi-backups/<name>`. Check the export's `api::page.page` size isn't tiny (19 pages with sections ≈ 220 KB; ≈ 20 KB means no sections).
+4. Cloud admin → Settings → Transfer Tokens → new **Push** token, 7 days.
+5. From this folder: `npx strapi transfer --to https://<project>.strapiapp.com/admin --to-token <token>` and answer `y`. This **replaces everything on Cloud**: only do it while nobody edits on Cloud.
+6. Check Cloud: open a page past SEO; or `curl.exe -g -H "Authorization: Bearer <website token>" '<cloud>/api/pages?filters[slug][$eq]=contact&fields[0]=slug&populate[sections]=true'` lists `blocks.…`.
+7. Delete the transfer token; revalidate the site (`POST /api/revalidate` with the site's REVALIDATE_SECRET).
+
 ## Images
 
 Put files in `scripts/pages/assets/` and use `upload('file.png', 'alt text')` in a page file. The seed uploads each file to the media library once (matched by file name) and reuses it after that.

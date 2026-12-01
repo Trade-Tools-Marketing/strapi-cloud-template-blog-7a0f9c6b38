@@ -9,6 +9,7 @@
     "develop": "strapi develop",
     "seed:example": "node ./scripts/seed.js",
     "seed:pages": "node ./scripts/seed-pages.js",
+    "seed:menus": "node ./scripts/seed-menus.js",
     "start": "strapi start",
     "strapi": "strapi"
   },
