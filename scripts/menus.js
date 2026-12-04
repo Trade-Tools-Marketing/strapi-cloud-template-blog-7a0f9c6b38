@@ -8,7 +8,8 @@
  *  main-menu   Desktop header. Top items = header links. The item whose children have children is the mega menu
  *              (children = columns, grandchildren = column links; children without children = links along its bottom).
  *              The other item with children is a plain dropdown. Dropdown items don't need a URL.
- *  mobile-menu Phone menu. 1st item with children = Services list, 2nd = Locations list, items without children = link list.
+ *  mobile-menu Phone menu, exactly as built: an item with children = an expandable section titled with its name (its own
+ *              URL isn't used), an item without children = a plain link. Any number of sections, in admin order.
  *  footer-menu Footer link list (flat).
  *  legal-menu  Small legal links at the very bottom (flat).
  */

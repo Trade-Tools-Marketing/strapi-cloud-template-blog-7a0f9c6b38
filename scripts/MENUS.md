@@ -9,7 +9,7 @@ If a menu doesn't exist (or is empty), that part of the site keeps its built-in 
 | Slug | Shows in | Rules |
 |---|---|---|
 | `main-menu` | Desktop header | Top items = header links. The item whose sub-items have their own sub-items becomes the **mega menu**: its sub-items are the columns, their sub-items the column links, and its sub-items *without* children are the links along the bottom. The other item with sub-items is a plain **dropdown**. Dropdown items don't need a URL. |
-| `mobile-menu` | Phone menu | 1st item with sub-items = **Services** list, 2nd = **Locations** list. Items without sub-items = the link list underneath. |
+| `mobile-menu` | Phone menu | Shown exactly as built, in order. An item with sub-items = an expandable section titled with its name (its own URL isn't used; add a "View all…" sub-item to link the hub page). An item without sub-items = a plain link. Any number of sections. |
 | `footer-menu` | Footer links | Flat list. |
 | `legal-menu` | Small links at the very bottom | Flat list. |
 
