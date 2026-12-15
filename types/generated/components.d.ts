@@ -324,6 +324,7 @@ export interface BlocksMapSection extends Struct.ComponentSchema {
       ['service_area', 'embed', 'placeholder']
     > &
       Schema.Attribute.DefaultTo<'service_area'>;
+    mapImage: Schema.Attribute.Media<'images'>;
     mediaLabel: Schema.Attribute.String;
     mediaTitle: Schema.Attribute.String;
     places: Schema.Attribute.Component<'shared.text-item', true>;
