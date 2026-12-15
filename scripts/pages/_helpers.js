@@ -22,8 +22,8 @@ const ul = (...listItems) => ({
 /** Repeatable "Text item" components from plain strings. */
 const items = (...texts) => texts.map((text) => ({ text }));
 
-const PHONE = '(778) 486-4772';
-const PHONE_HREF = 'tel:+17784864772';
+const PHONE = '(778) 244-1612';
+const PHONE_HREF = 'tel:+17782441612';
 
 /*
  * Empty values: a null field falls back to the component's built-in demo copy on the site.
