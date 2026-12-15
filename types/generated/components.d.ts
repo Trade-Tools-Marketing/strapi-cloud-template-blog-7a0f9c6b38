@@ -320,11 +320,11 @@ export interface BlocksMapSection extends Struct.ComponentSchema {
     headingLevel: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<2>;
     intro: Schema.Attribute.Text;
     links: Schema.Attribute.Component<'shared.link', true>;
+    mapImage: Schema.Attribute.Media<'images'>;
     media: Schema.Attribute.Enumeration<
       ['service_area', 'embed', 'placeholder']
     > &
       Schema.Attribute.DefaultTo<'service_area'>;
-    mapImage: Schema.Attribute.Media<'images'>;
     mediaLabel: Schema.Attribute.String;
     mediaTitle: Schema.Attribute.String;
     places: Schema.Attribute.Component<'shared.text-item', true>;
